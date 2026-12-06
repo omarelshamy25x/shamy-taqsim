@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shamy-taqsim"
+version = "0.1.0"
+description = "Peel the clitics off an Arabic word so search can match the stem."
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [{name = "Omar Elshamy"}]
+keywords = ["arabic", "nlp", "search", "stemming", "clitics", "morphology"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Natural Language :: Arabic",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+[project.scripts]
+shamy-taqsim = "shamy_taqsim.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/omarelshamy25x/shamy-taqsim"
+
+[tool.setuptools]
+packages = ["shamy_taqsim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
