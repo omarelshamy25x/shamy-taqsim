@@ -18,13 +18,11 @@ string never matches a document that says `بيت`.
 
 ## Install
 
-Not on PyPI yet. Install it from the repository:
-
 ```
-pip install git+https://github.com/omarelshamy25x/shamy-taqsim.git
+pip install shamy-taqsim
 ```
 
-Or clone it and `pip install -e .`. The PyPI name `shamy-taqsim` is not published yet, so `pip install shamy-taqsim` fails until the first release.
+Or clone it and `pip install -e .` if you want to work on it.
 
 Python 3.8 and up, standard library only, no dependencies.
 
