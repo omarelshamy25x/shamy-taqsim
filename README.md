@@ -1,6 +1,13 @@
 # shamy-taqsim
 
+[![PyPI version](https://img.shields.io/pypi/v/shamy-taqsim.svg)](https://pypi.org/project/shamy-taqsim/)
+[![Python versions](https://img.shields.io/pypi/pyversions/shamy-taqsim.svg)](https://pypi.org/project/shamy-taqsim/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![tests](https://github.com/omarelshamy25x/shamy-taqsim/actions/workflows/tests.yml/badge.svg)](https://github.com/omarelshamy25x/shamy-taqsim/actions/workflows/tests.yml)
+
 Peel the clitics off an Arabic word so search can match the stem.
+
+فصل السوابق واللواحق عن الكلمة العربية حتى يطابق البحث جذرها.
 
 Arabic attaches its article, its conjunction and its prepositions to the front of a word, and its
 pronouns to the back. `وبيتهم` is *and* + *house* + *their*. A search index that treats it as one
