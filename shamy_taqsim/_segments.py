@@ -157,6 +157,9 @@ def search_forms(word: str, aggressive: bool = False) -> list:
     """
     if not isinstance(word, str):
         raise TypeError("search_forms() expects a str, got %s" % type(word).__name__)
+    if word == "":
+       return []
+    
     forms = [word]
     without_article = strip_article(word)
     if without_article != word:
