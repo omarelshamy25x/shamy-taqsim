@@ -4,6 +4,7 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/shamy-taqsim.svg)](https://pypi.org/project/shamy-taqsim/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![tests](https://github.com/omarelshamy25x/shamy-taqsim/actions/workflows/tests.yml/badge.svg)](https://github.com/omarelshamy25x/shamy-taqsim/actions/workflows/tests.yml)
+[![docs](https://img.shields.io/badge/docs-shamy%20hub-d7613c)](https://omarelshamy25x.github.io/shamy/)
 
 Peel the clitics off an Arabic word so search can match the stem.
 
