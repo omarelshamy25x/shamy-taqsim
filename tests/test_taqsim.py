@@ -118,9 +118,12 @@ def test_search_forms_rejects_a_non_string():
     with pytest.raises(TypeError):
         search_forms(None)
 
+
 def test_search_forms_of_an_empty_string_is_empty():
     assert search_forms("", aggressive=False) == []
     assert search_forms("", aggressive=True) == []
+
+
 # --- the package -----------------------------------------------------------
 
 
