@@ -33,6 +33,12 @@ def _run(*args, **kwargs):
         ("والطلاب", ["و", "ال"], "طلاب", []),
         ("السلام", ["ال"], "سلام", []),
         ("مدرستها", [], "مدرست", ["ها"]),
+        # New cases from issue #1: conjunction + article forms
+        ("فالبيت", ["ف", "ال"], "بيت", []),
+        ("وللطلاب", ["و", "ل", "ال"], "طلاب", []),
+        ("فللمدرسة", ["ف", "ل", "ال"], "مدرسة", []),
+        # Must not change: bare word still has no prefix
+        ("كتاب", [], "كتاب", []),
     ],
 )
 def test_a_word_is_split_into_its_clitics_and_its_stem(word, front, core, back):
