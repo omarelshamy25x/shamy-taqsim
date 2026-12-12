@@ -21,6 +21,7 @@ ARTICLE_PREFIXES = (
     ("كال", ("ك", "ال")),
     ("وال", ("و", "ال")),
     ("بال", ("ب", "ال")),
+    ("بلل", ("ب", "ل", "ال")),
     ("لل", ("ل", "ال")),
     ("ال", ("ال",)),
 )
@@ -83,16 +84,36 @@ def _match_prefix(word: str, aggressive: bool):
     ``written`` is what actually appeared, which is not always the pieces joined: ``لل`` is ``ل``
     plus the article, written with the article's alef absorbed. Slicing by the pieces would take
     one letter too many off the stem.
+
+    We first try the article prefixes (which include conjunction+article forms like ``وال``).
+    If that fails, we try a bare conjunction; if one matches we then check whether the
+    remainder starts with an article prefix, which handles cases like ``فال`` (``ف`` + ``ال``),
+    ``ولل`` (``و`` + ``ل`` + ``ال``), ``وكال`` (``و`` + ``ك`` + ``ال``), etc.
     """
+    # Direct article prefix match (including conjunction+article forms already in the table)
     for written, pieces in ARTICLE_PREFIXES:
         if word.startswith(written) and len(word) - len(written) >= MIN_STEM:
             return list(pieces), written
+
+    # Try bare conjunction, then see if the rest has an article prefix
     for written, pieces in CONJUNCTION_PREFIXES:
         if word.startswith(written) and len(word) - len(written) >= MIN_AFTER_LETTER:
+            rest = word[len(written):]
+            for art_written, art_pieces in ARTICLE_PREFIXES:
+                if rest.startswith(art_written) and len(rest) - len(art_written) >= MIN_STEM:
+                    return list(pieces) + list(art_pieces), written + art_written
+            # No article after the conjunction
             return list(pieces), written
+
     if aggressive:
         for written, pieces in LETTER_PREFIXES:
             if word.startswith(written) and len(word) - len(written) >= MIN_AFTER_LETTER:
+                rest = word[len(written):]
+                # After a letter prefix, check for article prefix (e.g., "ب" + "ال" -> "بال")
+                for art_written, art_pieces in ARTICLE_PREFIXES:
+                    if rest.startswith(art_written) and len(rest) - len(art_written) >= MIN_STEM:
+                        return list(pieces) + list(art_pieces), written + art_written
+                # No article after the letter prefix
                 return list(pieces), written
     return None
 
